@@ -108,6 +108,14 @@ def extract_publish_time(html: str) -> str:
     return ""
 
 
+def slugify_title(title: str, max_len: int = 50) -> str:
+    """标题 -> 文件名友好的 slug：去掉中英文标点，仅保留中英文/数字，用 - 连接"""
+    slug = re.sub(r"[^\w一-鿿]+", "-", title).strip("-")
+    slug = re.sub(r"_+", "-", slug)
+    slug = re.sub(r"-{2,}", "-", slug)
+    return slug[:max_len].rstrip("-") or "untitled"
+
+
 def format_timestamp(ts: int) -> str:
     """Unix timestamp (秒) -> 'YYYY-MM-DD HH:mm:ss' (Asia/Shanghai, UTC+8)"""
     from datetime import datetime, timezone, timedelta
@@ -368,7 +376,7 @@ async def fetch_article(url: str, output_dir: Path | None = None) -> None:
     md = convert_to_markdown(content_html, code_blocks)
 
     # 下载图片
-    safe_title = re.sub(r'[/\\?%*:|"<>]', "_", meta["title"])[:80]
+    safe_title = slugify_title(meta["title"])
     article_dir = output_dir / safe_title
     img_dir = article_dir / "images"
     img_dir.mkdir(parents=True, exist_ok=True)
