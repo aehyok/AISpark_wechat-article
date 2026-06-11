@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "wechat-article-to-markdown": {
+      "source": "jackwener/wechat-article-to-markdown",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "d217964d0e0a844eae85e54e7516fd0e051bcf1c5fb9275f589a853a181af972"
+    }
+  }
+}
